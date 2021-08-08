@@ -3,10 +3,6 @@
 * [trait](#trait)
 	* [add](#add)
 	* [update](#update)
-	* [getCurrentPaletteOrder](#getCurrentPaletteOrder)
-	* [getDefaultPaletteOrder](#getDefaultPaletteOrder)
-	* [getPalette](#getPalette)
-	* [getPaletteImageOffset](#getPaletteImageOffset)
 
 &nbsp;
 
