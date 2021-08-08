@@ -24,8 +24,9 @@ The `trait` object, passed as first argument, can have the following fields:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `icon` | string | Path to icon - relative to mod, or path to asset in resource.dat |
-| `icon_offset` | Point | Offset for icon when displayed on unit |
+| `icon` | string | (optional) Path to icon - relative to mod, or path to asset in resource.dat - defaults to no icon |
+| `icon_glow` | string | (optional) Path to icon - relative to mod, or path to asset in resource.dat - defaults to no icon |
+| `icon_offset` | Point | (optional) Offset for icon when displayed on unit - defaults to no offset |
 | `desc_title` | string | Displayed description title for trait |
 | `desc_text` | string | Displayed description text for trait |
 
