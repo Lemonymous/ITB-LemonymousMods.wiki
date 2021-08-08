@@ -8,7 +8,7 @@
 
 # `astar`
 
-A library providing providing functions to finds a shortest path from A to B in an efficient way.
+A library providing functions to finds a shortest path from A to B in an efficient way.
 
 &nbsp;
 
