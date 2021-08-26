@@ -21,8 +21,8 @@
     * tools
         * [[Inspect Memory]]
 * libraries
-    * LApi
-    * modApiExt
+    * [LApi](https://github.com/Lemonymous/ITB-LApi/wiki)
+    * [modApiExt](https://github.com/kartoFlane/ITB-ModUtils/wiki)
     * [[artilleryArc]]
     * [[astar]]
     * [[effectBurst]]
