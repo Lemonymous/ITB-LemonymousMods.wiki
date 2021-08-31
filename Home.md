@@ -33,4 +33,5 @@
     * [[trait]]
     * [[tutorialTips]]
     * [[weaponArmed]]
+    * [[weaponPreview]]
     * [[worldConstants]]
