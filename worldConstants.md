@@ -31,12 +31,13 @@ A library providing functions to change world constants during a skill effect.
 Skill effect calls that are affected by world constants:
 &nbsp;
 
-| constant | methods |
+| constant | affected methods |
 |-|-|
 | speed | `effect.AddProjectile`, `effect.AddCharge`, `effect.AddQueuedProjectile`, `effect.AddQueuedCharge` |
 | height | `effect.AddArtillery`, `effect.AddLeap`, `effect.AddQueuedArtillery`, `effect.AddQueuedLeap`|
 | gravity | `effect.AddArtillery`, `effect.AddLeap`, `effect.AddQueuedArtillery`, `effect.AddQueuedLeap` |
 | laserDuration |`effect.AddProjectile`, `effect.AddQueuedProjectile` |
+
 &nbsp;
 
 **NOTE:** Every call to this library must come in pairs, one set and one reset; and any effect methods you call inbetween must use **NO_DELAY** to ensure the set and reset calls are made on the very same update frame.
