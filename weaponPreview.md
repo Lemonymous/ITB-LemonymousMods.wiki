@@ -74,9 +74,11 @@ By default the `preview` will be looping. This can be disabled with [SetLooping]
 
 Adds a [mark](#mark) to the [preview](#preview), playing an `animation` on a `point` on the board. Most animations should work out of the box.
 
-If the animation's field `Loop` is equal to `true`, the animation will play for the entire preview.
+If the animation's field `Loop` is equal to `true`, the animation will play for the entire [preview](#preview).
 
-The duration of this [mark](#mark) is defined by the animation in the `ANIMS` table.
+The [duration](#duration) and [length](#length) of this [mark](#mark) is defined by the total length of the animation in the `ANIMS` table.
+
+If `ANIM_DELAY` is passed as Argument #3, then a [delay](#delay) will be added before the next [mark](#mark)
 
 Example:
 ```lua
@@ -143,7 +145,7 @@ weaponPreview:AddDamage(spaceDamage)
 
 &nbsp;
 
-Adds a [mark](#mark) to the [preview](#preview), adding a delay before the next [mark](#mark).
+Adds a [mark](#mark) to the [preview](#preview), adding a delay before the next [mark](#mark), and has a [length](#length) of the same amount.
 
 Example:
 ```lua
