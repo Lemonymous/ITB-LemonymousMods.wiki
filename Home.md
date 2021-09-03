@@ -20,7 +20,7 @@
         * [[RF1995]]
     * tools
         * [[Inspect Memory]]
-* libraries
+* [[libraries]]
     * [LApi](https://github.com/Lemonymous/ITB-LApi/wiki)
     * [modApiExt](https://github.com/kartoFlane/ITB-ModUtils/wiki)
     * [[artilleryArc]]
