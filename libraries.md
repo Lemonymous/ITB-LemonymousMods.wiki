@@ -67,7 +67,7 @@ return mod
 
 Here's an example file for weapon definitions:
 
-### `scripts/weapons.lua`
+### `/scripts/weapons.lua`
 ```lua
 ExampleWeapon = Skill:new{
 	Name = "Example Weapon"
@@ -82,7 +82,7 @@ The mod loader also has a function GetParentPath, which strips the path of the f
 
 So if we wanted to `require` other files in our `weapon.lua` file, it could look something like this:
 
-### `scripts/weapons.lua`
+### `/scripts/weapons.lua`
 ```lua
 -- get the current path
 local currentPath = GetParentPath(...)
