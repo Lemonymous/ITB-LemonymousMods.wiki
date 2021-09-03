@@ -78,7 +78,7 @@ ExampleWeapon = Skill:new{
 
 Now, let's say we wanted to use a library from this file instead of `init.lua`. We don't have access to `mod.scriptPath` here. To handle that, `require` passes the path of the file as a parameter to the file it runs, which can be accessed as `...`
 
-The mod loader also has a function GetParentPath, which strips the path of the filename itself (it essentially goes one step back).
+The mod loader has a function `GetParentPath`, which strips the path of the filename itself (it essentially goes one step back).
 
 So if we wanted to `require` other files in our `weapon.lua` file, it could look something like this:
 
