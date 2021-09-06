@@ -28,7 +28,6 @@
     * [[effectBurst]]
     * [[effectPreview]]
     * [[globals]]
-    * [[shop]]
     * [[switch]]
     * [[trait]]
     * [[tutorialTips]]
