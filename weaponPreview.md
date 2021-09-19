@@ -11,8 +11,23 @@
     * [AddImage](#AddImage)
     * [AddSimpleColor](#AddSimpleColor)
     * [ClearMarks](#ClearMarks)
-    * [ResetTimer](#ResetTimer)
+    * [GetQueuedSkillEffectMarker](#GetQueuedSkillEffectMarker)
+    * [GetSkillEffectMarker](#GetSkillEffectMarker)
+    * [GetTargetAreaMarker](#GetTargetAreaMarker)
+    * [IsQueuedSkillEffectMarker](#IsQueuedSkillEffectMarker)
+    * [IsSkillEffectMarker](#IsSkillEffectMarker)
+    * [IsTargetAreaMarker](#IsTargetAreaMarker)
+    * [ResetQueuedSkillEffectTimer](#ResetQueuedSkillEffectTimer)
+    * [ResetSkillEffectTimer](#ResetSkillEffectTimer)
+    * [ResetTargetAreaTimer](#ResetTargetAreaTimer)
     * [SetLooping](#SetLooping)
+    * [events](#events)
+		* [onQueuedSkillEffectHidden](#onQueuedSkillEffectHidden)
+		* [onQueuedSkillEffectShown](#onQueuedSkillEffectShown)
+		* [onSkillEffectHidden](#onSkillEffectHidden)
+		* [onSkillEffectShown](#onSkillEffectShown)
+		* [onTargetAreaHidden](#onTargetAreaHidden)
+		* [onTargetAreaShown](#onTargetAreaShown)
 
 &nbsp;
 
@@ -25,6 +40,8 @@ The methods adds preview marks on the in-game board when activating the skills. 
 It can also be used to add animations, emitters or other cool effects to the attack preview.
 
 When using several methods (like two animations) for the same skill, it is possible to run them on top of each other, or to run them in sequence, depending on how you set it up.
+
+The library also comes with a set of functions and events that can be used to get information about the current state of which unit is marking the board and with what weapon.
 
 ## Terminology:
 
@@ -287,17 +304,179 @@ weaponPreview:ClearMarks()
 
 &nbsp;
 
-## `ResetTimer`
+## `GetQueuedSkillEffectMarker`
 
-- `void` &nbsp; `weaponPreview:ResetTimer()`
+- `number`, `string`, `number` &nbsp; `weaponPreview:GetQueuedSkillEffectMarker()`
 
 &nbsp;
 
-Resets the timer used to keep track of which [mark](#mark) to play during a [preview](#preview). Can be used in the beginning of a GetSkillEffect to force an [preview](#preview) to always start from the beginning when targetting a new tile.
+Returns 3 variables describing the queued weapon currently marking the board. A queued weapon will mark the board when a unit that is queueing a weapon is highlighted, and there is no armed weapon marking the board with `GetSkillEffect`. If there's currently no queued weapon marking the board, this function will return `-1, "", -1`.
+
+| Variable name | Type | Description |
+|---------------|------|-------------|
+| pawnId | number | The id of the pawn marking the board |
+| weapon | string | The queued weapon marking the board |
+| weaponIndex | number | The weapon index of the weapon marking the board |
+
+| Weapon Index | Description |
+|--------------|-------------|
+| -1 | No Weapon |
+| 0 | Move |
+| 1 | Primary Weapon |
+| 2 | Secondary Weapon |
+| 50 | Repair Skill |
 
 Example:
 ```lua
-weaponPreview:ResetTimer()
+LOGF("Pawn with id %q, with weapon %s in weapon index %s is currently marking the board", weaponPreview:GetQueuedSkillEffectMarker())
+```
+
+&nbsp;
+
+## `GetSkillEffectMarker`
+
+- `number`, `string`, `number` &nbsp; `weaponPreview:GetSkillEffectMarker()`
+
+&nbsp;
+
+Returns 3 variables describing the armed weapon currently marking the board with its `GetSkillEffect`. An armed weapon will mark the board with its `GetSkillEffect` when it's armed and highlighting a valid tile as defined by its `GetTargetArea`. If there's no armed weapon currently marking the board with its `GetSkillEffect`, this function will return `-1, "", -1`.
+
+| Variable name | Type | Description |
+|---------------|------|-------------|
+| pawnId | number | The id of the pawn marking the board |
+| weapon | string | The armed weapon marking the board |
+| weaponIndex | number | The weapon index of the weapon marking the board |
+
+| Weapon Index | Description |
+|--------------|-------------|
+| -1 | No Weapon |
+| 0 | Move |
+| 1 | Primary Weapon |
+| 2 | Secondary Weapon |
+| 50 | Repair Skill |
+
+Example:
+```lua
+LOGF("Pawn with id %q, with weapon %s in weapon index %s is currently marking the board", weaponPreview:GetSkillEffectMarker())
+```
+
+&nbsp;
+
+## `GetTargetAreaMarker`
+
+- `number`, `string`, `number` &nbsp; `weaponPreview:GetTargetAreaMarker()`
+
+&nbsp;
+
+Returns 3 variables describing the armed weapon currently marking the board with its `GetTargetArea`. An armed weapon will continuously mark the board with its `GetTargetArea` whenever it's armed. If there's no armed weapon currently marking the board, this function will return `-1, "", -1`.
+
+| Variable name | Type | Description |
+|---------------|------|-------------|
+| pawnId | number | The id of the pawn marking the board |
+| weapon | string | The armed weapon marking the board |
+| weaponIndex | number | The weapon index of the weapon marking the board |
+
+| Weapon Index | Description |
+|--------------|-------------|
+| -1 | No Weapon |
+| 0 | Move |
+| 1 | Primary Weapon |
+| 2 | Secondary Weapon |
+| 50 | Repair Skill |
+
+Example:
+```lua
+LOGF("Pawn with id %q, with weapon %s in weapon index %s is currently marking the board", weaponPreview:GetTargetAreaMarker())
+```
+
+&nbsp;
+
+## `IsQueuedSkillEffectMarker`
+
+- `boolean` &nbsp; `weaponPreview:IsQueuedSkillEffectMarker()`
+
+&nbsp;
+
+Returns `true` if there is currently a queued weapon marking the board; otherwise `false`. A queued weapon will mark the board when a unit that is queueing a weapon is highlighted, and there is no armed weapon marking the board with `GetSkillEffect`.
+
+Example:
+```lua
+LOGF("A queued weapon is currently marking the board: %s", weaponPreview:IsQueuedSkillEffectMarker())
+```
+
+&nbsp;
+
+## `IsSkillEffectMarker`
+
+- `boolean` &nbsp; `weaponPreview:IsSkillEffectMarker()`
+
+&nbsp;
+
+Returns `true` if there's currently an armed weapon marking the board with its `GetSkillEffect`; otherwise `false`. An armed weapon will mark the board with its `GetSkillEffect` when it's armed and highlighting a valid tile as defined by its `GetTargetArea`.
+
+Example:
+```lua
+LOGF("An armed weapon is currently marking the board with 'GetSkillEffect': %s", weaponPreview:IsSkillEffectMarker())
+```
+
+&nbsp;
+
+## `IsTargetAreaMarker`
+
+- `boolean` &nbsp; `weaponPreview:IsTargetAreaMarker()`
+
+&nbsp;
+
+Returns `true` if there's currently an armed weapon marking the board with its `GetTargetArea`; otherwise `false`. An armed weapon will continuously mark the board with its `GetTargetArea` whenever it's armed.
+
+Example:
+```lua
+LOGF("An armed weapon is currently marking the board with 'GetTargetArea': %s", weaponPreview:IsTargetAreaMarker())
+```
+
+&nbsp;
+
+## `ResetQueuedSkillEffectTimer`
+
+- `void` &nbsp; `weaponPreview:ResetQueuedSkillEffectTimer()`
+
+&nbsp;
+
+Resets the timer used to keep track of which [mark](#mark) to play during a [preview](#preview) of a queued weapon's `GetSkillEffect`.
+
+Example:
+```lua
+weaponPreview:ResetQueuedSkillEffectTimer()
+```
+
+&nbsp;
+
+## `ResetSkillEffectTimer`
+
+- `void` &nbsp; `weaponPreview:ResetSkillEffectTimer()`
+
+&nbsp;
+
+Resets the timer used to keep track of which [mark](#mark) to play during a [preview](#preview) of an armed weapon's `GetSkillEffect`. Can for instance be used in the beginning of `GetSkillEffect` to force a [preview](#preview) to always start from the beginning when targetting a new tile.
+
+Example:
+```lua
+weaponPreview:ResetSkillEffectTimer()
+```
+
+&nbsp;
+
+## `ResetTargetAreaTimer`
+
+- `void` &nbsp; `weaponPreview:ResetTargetAreaTimer()`
+
+&nbsp;
+
+Resets the timer used to keep track of which [mark](#mark) to play during a [preview](#preview) of an armed weapon's `GetTargetArea`.
+
+Example:
+```lua
+weaponPreview:ResetTargetAreaTimer()
 ```
 
 &nbsp;
@@ -317,6 +496,204 @@ Disables looping if `false`. Otherwise enables looping.
 Example:
 ```lua
 weaponPreview:SetLooping(false)
+```
+
+&nbsp;
+
+# events
+
+The following events can be subscribed to, in order to be informed when the current marker changes.
+
+Documentation on how to use events: [Event System](https://github.com/kartoFlane/ITB-ModLoader/wiki/Event-system)
+
+&nbsp;
+
+## `onQueuedSkillEffectHidden`
+
+- `void` &nbsp; `onQueuedSkillEffectHidden:subscribe(eventHandler)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnId` | number | The id of the pawn queueing the weapon |
+| `weapon` | string | The weapon being queued |
+| `weaponIndex` | number | The weapon index of the weapon being queued |
+
+&nbsp;
+
+Dispatched when a queued weapon stops marking the board. A queued weapon will mark the board when a unit that is queueing a weapon is highlighted, and there is no armed weapon marking the board with `GetSkillEffect`.
+
+Example:
+```lua
+local handler = function(pawnId, weapon, weaponIndex)
+	LOGF(
+		"Pawn with pawnId %s stopped marking with "..
+		"its queued weapon %q with weapon index %s",
+		pawnId,
+		weapon,
+		weaponIndex
+	)
+end
+
+weaponPreview.events.onQueuedSkillEffectHidden:subscribe(handler)
+```
+
+&nbsp;
+
+## `onQueuedSkillEffectShown`
+
+- `void` &nbsp; `onQueuedSkillEffectShown:subscribe(eventHandler)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnId` | number | The id of the pawn queueing the weapon |
+| `weapon` | string | The weapon being queued |
+| `weaponIndex` | number | The weapon index of the weapon being queued |
+
+&nbsp;
+
+Dispatched when a queued weapon begins marking the board. A queued weapon will mark the board when a unit that is queueing a weapon is highlighted, and there is no armed weapon marking the board with `GetSkillEffect`.
+
+Example:
+```lua
+local handler = function(pawnId, weapon, weaponIndex)
+	LOGF(
+		"Pawn with pawnId %s started marking with "..
+		"its queued weapon %q with weapon index %s",
+		pawnId,
+		weapon,
+		weaponIndex
+	)
+end
+
+weaponPreview.events.onQueuedSkillEffectShown:subscribe(handler)
+```
+
+&nbsp;
+
+## `onSkillEffectHidden`
+
+- `void` &nbsp; `onSkillEffectHidden:subscribe(eventHandler)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnId` | number | The id of the pawn arming the weapon |
+| `weapon` | string | The weapon being armed |
+| `weaponIndex` | number | The weapon index of the weapon being armed |
+
+&nbsp;
+
+Dispatched when an armed weapon stops marking the board with its `GetSkillEffect`. An armed weapon will mark the board with its `GetSkillEffect` when it's armed and highlighting a valid tile as defined by its `GetTargetArea`.
+
+Example:
+```lua
+local handler = function(pawnId, weapon, weaponIndex)
+	LOGF(
+		"Pawn with pawnId %s stopped marking with "..
+		"GetSkillEffect with its armed weapon %q "..
+		"with weapon index %s",
+		pawnId,
+		weapon,
+		weaponIndex
+	)
+end
+
+weaponPreview.events.onSkillEffectHidden:subscribe(handler)
+```
+
+&nbsp;
+
+## `onSkillEffectShown`
+
+- `void` &nbsp; `onSkillEffectShown:subscribe(eventHandler)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnId` | number | The id of the pawn arming the weapon |
+| `weapon` | string | The weapon being armed |
+| `weaponIndex` | number | The weapon index of the weapon being armed |
+
+&nbsp;
+
+Dispatched when an armed weapon begins marking the board with its `GetSkillEffect`. An armed weapon will mark the board with its `GetSkillEffect` when it's armed and highlighting a valid tile as defined by its `GetTargetArea`.
+
+Example:
+```lua
+local handler = function(pawnId, weapon, weaponIndex)
+	LOGF(
+		"Pawn with pawnId %s started marking with "..
+		"GetSkillEffect with its armed weapon %q "..
+		"with weapon index %s",
+		pawnId,
+		weapon,
+		weaponIndex
+	)
+end
+
+weaponPreview.events.onSkillEffectShown:subscribe(handler)
+```
+
+&nbsp;
+
+## `onTargetAreaHidden`
+
+- `void` &nbsp; `onTargetAreaHidden:subscribe(eventHandler)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnId` | number | The id of the pawn arming the weapon |
+| `weapon` | string | The weapon being armed |
+| `weaponIndex` | number | The weapon index of the weapon being armed |
+
+&nbsp;
+
+Dispatched when an armed weapon stops marking the board with its `GetTargetArea`. An armed weapon will continuously mark the board with its `GetTargetArea` whenever it's armed.
+
+Example:
+```lua
+local handler = function(pawnId, weapon, weaponIndex)
+	LOGF(
+		"Pawn with pawnId %s stopped marking with "..
+		"GetTargetArea with its armed weapon %q "..
+		"with weapon index %s",
+		pawnId,
+		weapon,
+		weaponIndex
+	)
+end
+
+weaponPreview.events.onTargetAreaHidden:subscribe(handler)
+```
+
+&nbsp;
+
+## `onTargetAreaShown`
+
+- `void` &nbsp; `onTargetAreaShown:subscribe(eventHandler)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnId` | number | The id of the pawn arming the weapon |
+| `weapon` | string | The weapon being armed |
+| `weaponIndex` | number | The weapon index of the weapon being armed |
+
+&nbsp;
+
+Dispatched when an armed weapon starts marking the board with its `GetTargetArea`. An armed weapon will continuously mark the board with its `GetTargetArea` whenever it's armed.
+
+Example:
+```lua
+local handler = function(pawnId, weapon, weaponIndex)
+	LOGF(
+		"Pawn with pawnId %s started marking with "..
+		"GetTargetArea with its armed weapon %q "..
+		"with weapon index %s",
+		pawnId,
+		weapon,
+		weaponIndex
+	)
+end
+
+weaponPreview.events.onTargetAreaShown:subscribe(handler)
 ```
 
 &nbsp;
