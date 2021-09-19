@@ -10,7 +10,7 @@
 
 # `tutorialTips`
 
-A library providing functions to add and trigger tutorial tips. Tips can be triggered only once (either globally, or by profile if profile specific configuration is enabled in mod loader configuration), unless reset by [reset](#reset) or [resetAll](#resetAll).
+A library providing functions to add and trigger tutorial tips. Tips can be triggered only once per profile, unless reset by [reset](#reset) or [resetAll](#resetAll).
 
 Note: Each mod using this library must each have their unique instance of it.
 
@@ -66,6 +66,6 @@ Resets every tutorial tip added by your mod, so you can trigger them again.
 
 Triggers tutorial tip with the specified id at the specified location; displaying the tip's title and text until the player dismisses the tip.
 
-Additional calls to [trigger](#trigger) does nothing until [reset](#reset) or [resetAll](#resetAll) is used on this tutorial tip.
+Additional calls to [trigger](#trigger) will no longer do anything on the current profile unless [reset](#reset) or [resetAll](#resetAll) is used to reset this tutorial tip.
 
 &nbsp;
