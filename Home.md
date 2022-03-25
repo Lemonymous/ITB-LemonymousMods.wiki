@@ -25,8 +25,10 @@
     * [modApiExt](https://github.com/kartoFlane/ITB-ModUtils/wiki)
     * [[artilleryArc]]
     * [[astar]]
+    * [[blockDeathByDeployment]]
     * [[effectBurst]]
     * [[effectPreview]]
+    * [[detectDeployment]]
     * [[globals]]
     * [[switch]]
     * [[trait]]
