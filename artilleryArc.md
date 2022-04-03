@@ -10,9 +10,15 @@
 
 # `artilleryArc`
 
-A library adding the functionality to preview artillery arc heights in tip images, and on the board when using a skill without having to specify world constants in the skill effect object itself.
+A library adding the functionality to preview artillery arc heights in tip images, and on the board when using a skill.
 
 It is mostly automatic. Once the library has executed, it will look for some specific fields in all weapons, which if set, will change the world constants accordingly.
+
+Requires [worldConstants](../worldConstants) and [weaponArmed](../weaponArmed) to be initialized first.
+
+&nbsp;
+
+**NOTE:** Using `artilleryArc` only changes the previewed arc of a weapon. To actually change the artillery arc when firing the weapon, use [worldConstants](../worldConstants).
 
 &nbsp;
 
