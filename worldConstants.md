@@ -6,10 +6,10 @@
 	* [queuedSetSpeed](#queuedSetSpeed)
 	* [queuedResetSpeed](#queuedResetSpeed)
 	* [getDefaultSpeed](#getDefaultSpeed)
-	* [setHeight](#setHeight)
-	* [resetHeight](#resetHeight)
-	* [queuedSetHeight](#queuedSetHeight)
-	* [queuedResetHeight](#queuedResetHeight)
+	* [setHeight](#setHeight) **(DEPRECATED)**
+	* [resetHeight](#resetHeight) **(DEPRECATED)**
+	* [queuedSetHeight](#queuedSetHeight) **(DEPRECATED)**
+	* [queuedResetHeight](#queuedResetHeight) **(DEPRECATED)**
 	* [getDefaultHeight](#getDefaultHeight)
 	* [setGravity](#setGravity)
 	* [resetGravity](#resetGravity)
@@ -28,7 +28,7 @@
 
 A library providing functions to change world constants during a skill effect.
 
-**NOTE**: Using `worldConstants` in a weapon does not change the previewed artillery arc when aiming a weapon. To alter the artillery arc, the library [artilleryArc](../artilleryArc) can be used in addition to `worldConstants`.
+**NOTE**: [setHeight](#setHeight), [resetHeight](#resetHeight), [queuedSetHeight](#queuedSetHeight) and [queuedResetHeight](#queuedResetHeight) are **deprecated**. The library [artilleryArc](../artilleryArc) does the job of these functions better.
 
 &nbsp;
 
@@ -38,7 +38,7 @@ Skill effect calls that are affected by world constants:
 | constant | affected methods |
 |-|-|
 | speed | `effect.AddProjectile`, `effect.AddCharge`, `effect.AddQueuedProjectile`, `effect.AddQueuedCharge` |
-| height | `effect.AddArtillery`, `effect.AddLeap`, `effect.AddQueuedArtillery`, `effect.AddQueuedLeap`|
+| height **(DEPRECATED)** | `effect.AddArtillery`, `effect.AddLeap`, `effect.AddQueuedArtillery`, `effect.AddQueuedLeap`|
 | gravity | `effect.AddArtillery`, `effect.AddLeap`, `effect.AddQueuedArtillery`, `effect.AddQueuedLeap` |
 | laserDuration |`effect.AddProjectile`, `effect.AddQueuedProjectile` |
 
@@ -55,23 +55,27 @@ worldConstants:resetSpeed(effect)
 
 If you want something to happen at the tail end of the projectile/charge/artillery/leap, you can use `AddDelay` or `AddQueuedDelay`. The delay you want to set varies depending on whether it is a projectile/charge or an artillery/leap. If gravity is changed, then I don't know what the correct delay would be.
 
-For projeciles and charge ([setSpeed](#setSpeed)) the delay is: _0.08 * distance_traveled * [getDefaultSpeed()](#getDefaultSpeed) / new_speed_. This results in 0.08 seconds delay per tile traveled with default speed, and a shorter delay the greater the speed is.
-
-For artillery and leap ([setHeight](#setHeight)) the delay is : _0.8 * new_height / [getDefaultHeight()](#getDefaultHeight)_. This results in 0.8 seconds delay for an arc with default height, and a longer delay the greater the height is.
+For projeciles and charge ([setSpeed](#setSpeed)) the delay is: **_**0.08 * distance_traveled * [getDefaultSpeed()](#getDefaultSpeed) / new_speed**_**. This results in 0.08 seconds delay per tile traveled with default speed, and a shorter delay the greater the speed is.
 
 Lasers are instant so what delay you want to use is up to you.
 
-Example for adding tile bounce on artillery impact:
+Example for adding tile bounce on projectile impact:
 ```lua
-local new_height = 10
-worldConstants:setHeight(effect, new_height)
-effect:AddArtillery(p1, SpaceDamage(p2, 1), "effects/shotup_tribomb_missile.png", NO_DELAY)
-worldConstants:resetHeight(effect)
+local new_speed = 3
+local damage_event = SpaceDamage(p2, 1)
+local distance_traveled = p1:Manhattan(p2)
 
-effect:AddDelay(0.8 * new_height / worldConstants:getDefaultHeight())
+worldConstants:setSpeed(effect, new_speed)
+effect:AddArtillery(p1, damage_event, "effects/shot_mechtank", NO_DELAY)
+worldConstants:reseSpeed(effect)
+
+effect:AddDelay(0.08 * distance_traveled * worldConstants:getDefaultHeight() / new_speed)
 
 effect:AddBounce(2)
 ```
+
+**DEPRECATED:**
+_For artillery and leap ([setHeight](#setHeight)) the delay is : **0.8 * new_height / [getDefaultHeight()](#getDefaultHeight)**. This results in 0.8 seconds delay for an arc with default height, and a longer delay the greater the height is._
 
 &nbsp;
 
@@ -140,7 +144,7 @@ Returns the default world constant value for speed.
 &nbsp;
 
 
-## `setHeight`
+## `setHeight` (**DEPRECATED**)
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -156,7 +160,7 @@ Changes the height of any effect:AddArtillery or effect:AddLeap calls in the eff
 
 &nbsp;
 
-## `resetHeight`
+## `resetHeight` (**DEPRECATED**)
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -167,7 +171,7 @@ Resets the height constant to the default value.
 
 &nbsp;
 
-## `queuedSetHeight`
+## `queuedSetHeight` (**DEPRECATED**)
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -183,7 +187,7 @@ Queued variant of [setHeight](#setHeight). Changes the height of any effect:AddQ
 
 &nbsp;
 
-## `queuedResetHeight`
+## `queuedResetHeight` (**DEPRECATED**)
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
