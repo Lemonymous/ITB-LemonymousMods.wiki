@@ -28,6 +28,10 @@
 
 A library providing functions to change world constants during a skill effect.
 
+**NOTE**: Using `worldConstants` in a weapon does not change the previewed artillery arc when aiming a weapon. To alter the artillery arc, the library [artilleryArc](../artilleryArc) can be used in addition to `worldConstants`.
+
+&nbsp;
+
 Skill effect calls that are affected by world constants:
 &nbsp;
 
@@ -40,13 +44,33 @@ Skill effect calls that are affected by world constants:
 
 &nbsp;
 
-**NOTE:** Every call to this library must come in pairs, one set and one reset; and any effect methods you call inbetween must use **NO_DELAY** to ensure the set and reset calls are made on the very same update frame.
+**NOTE:** Every call to this library must come in pairs, one set and one reset; and any effect methods you call inbetween **must** use **NO_DELAY** to ensure the set and reset calls are made on the very same update frame.
 
 Example:
-```
+```lua
 worldConstants:setSpeed(effect, 10)
 effect:AddProjectile(p1, SpaceDamage(p2, 1), "effects/shot_mechtank", NO_DELAY)
 worldConstants:resetSpeed(effect)
+```
+
+If you want something to happen at the tail end of the projectile/charge/artillery/leap, you can use `AddDelay` or `AddQueuedDelay`. The delay you want to set varies depending on whether it is a projectile/charge or an artillery/leap. If gravity is changed, then I don't know what the correct delay would be.
+
+For projeciles and charge ([setSpeed](#setSpeed)) the delay is: _0.08 * distance_traveled * [getDefaultSpeed()](#getDefaultSpeed) / new_speed_. This results in 0.08 seconds delay per tile traveled with default speed, and a shorter delay the greater the speed is.
+
+For artillery and leap ([setHeight](#setHeight)) the delay is : _0.8 * new_height / [getDefaultHeight()](#getDefaultHeight)_. This results in 0.8 seconds delay for an arc with default height, and a longer delay the greater the height is.
+
+Lasers are instant so what delay you want to use is up to you.
+
+Example for adding tile bounce on artillery impact:
+```lua
+local new_height = 10
+worldConstants:setHeight(effect, new_height)
+effect:AddArtillery(p1, SpaceDamage(p2, 1), "effects/shotup_tribomb_missile.png", NO_DELAY)
+worldConstants:resetHeight(effect)
+
+effect:AddDelay(0.8 * new_height / worldConstants:getDefaultHeight())
+
+effect:AddBounce(2)
 ```
 
 &nbsp;
@@ -60,8 +84,10 @@ worldConstants:resetSpeed(effect)
 | `speed` | number | the new speed to set |
 
 Changes the speed of any effect:AddProjectile or effect:AddCharge calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [resetSpeed](#resetSpeed)
+
+**Note 1:** Always remember to reset constants back to their default with [resetSpeed](#resetSpeed)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddDelay` after using [resetSpeed](#resetSpeed) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -85,8 +111,10 @@ Resets the speed constant to the default value.
 | `speed` | number | the new speed to set |
 
 Queued variant of [setSpeed](#setSpeed). Changes the speed of any effect:AddQueuedProjectile or effect:AddQueuedCharge calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [queuedResetSpeed](#queuedResetSpeed)
+
+**Note 1:** Always remember to reset constants back to their default with [queuedResetSpeed](#queuedResetSpeed)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddQueuedDelay` after using [queuedResetSpeed](#queuedResetSpeed) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -121,8 +149,10 @@ Returns the default world constant value for speed.
 | `height` | number | the new height to set |
 
 Changes the height of any effect:AddArtillery or effect:AddLeap calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [resetHeight](#resetHeight)
+
+**Note 1:** Always remember to reset constants back to their default with [resetHeight](#resetHeight)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddDelay` after using [resetHeight](#resetHeight) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -146,8 +176,10 @@ Resets the height constant to the default value.
 | `height` | number | the new height to set |
 
 Queued variant of [setHeight](#setHeight). Changes the height of any effect:AddQueuedArtillery or effect:AddQueuedLeap calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [queuedResetHeight](#queuedResetHeight)
+
+**Note 1:** Always remember to reset constants back to their default with [queuedResetHeight](#queuedResetHeight)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddQueuedDelay` after using [queuedResetHeight](#queuedResetHeight) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -182,8 +214,10 @@ Returns the default world constant value for height.
 | `gravity` | number | the new gravity to set |
 
 Changes the gravity of any effect:AddArtillery or effect:AddLeap calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [resetGravity](#resetGravity)
+
+**Note 1:** Always remember to reset constants back to their default with [resetGravity](#resetGravity)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddDelay` after using [resetGravity](#resetGravity) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -207,8 +241,10 @@ Resets the gravity constant to the default value.
 | `gravity` | number | the new gravity to set |
 
 Queued variant of [setGravity](#setGravity). Changes the gravity of any effect:AddQueuedArtillery or effect:AddQueuedLeap calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [queuedResetGravity](#queuedResetGravity)
+
+**Note 1:** Always remember to reset constants back to their default with [queuedResetGravity](#queuedResetGravity)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddQueuedDelay` after using [queuedResetGravity](#queuedResetGravity) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -243,8 +279,10 @@ Returns the default world constant value for gravity.
 | `duration` | number | the new laser duration to set |
 
 Changes the laser duration of any effect:AddProjectile calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [resetLaserDuration](#resetLaserDuration)
+
+**Note 1:** Always remember to reset constants back to their default with [resetLaserDuration](#resetLaserDuration)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddDelay` after using [resetLaserDuration](#resetLaserDuration) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
@@ -268,8 +306,10 @@ Resets the laser duration constant to the default value.
 | `duration` | number | the new laser duration to set |
 
 Queued variant of [setLaserDuration](#setLaserDuration). Changes the laser duration of any effect:AddProjectile calls in the effect after this function has been called.
-&nbsp;
-**Note:** Always remember to reset constants back to their default with [queuedResetLaserDuration](#queuedResetLaserDuration)
+
+**Note 1:** Always remember to reset constants back to their default with [queuedResetLaserDuration](#queuedResetLaserDuration)
+
+**Note 2:** Always remember to use **NO_DELAY**, and manually add delays with `AddQueuedDelay` after using [queuedResetLaserDuration](#queuedResetLaserDuration) (see [worldConstants](#worldConstants))
 
 &nbsp;
 
