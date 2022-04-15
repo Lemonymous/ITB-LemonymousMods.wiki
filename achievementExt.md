@@ -182,7 +182,7 @@ This method is intended to be overridden if a fail state is desired.
 
 void &nbsp; `achievement:isNotFailed()`
 
-Returns the opposite of [isFailed](isFailed).
+Returns the opposite of [isFailed](#isFailed).
 
 &nbsp;
 
