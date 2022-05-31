@@ -57,7 +57,7 @@ See [onAttackStart](#onAttackStart). This event is used in the same way, with th
 |---------------|------|-------------|
 | `mission` | table | A table holding information about the current mission |
 | `pawn` | userdata | The pawn using the skill |
-| `weaponId` | string | Id of the skill being used |
+| `skillId` | string | Id of the skill being used |
 | `p1` | Point | `p1` argument to `GetSkillEffect`; position of the pawn using the skill |
 | `p2` | Point | `p2` argument to `GetSkillEffect`; the targeted point on which to use the skill |
 
@@ -80,7 +80,7 @@ modApi.events.onAttackResolved:subscribe(handler)
 |---------------|------|-------------|
 | `mission` | table | A table holding information about the current mission |
 | `pawn` | userdata | The pawn using the skill |
-| `weaponId` | string | Id of the skill being used |
+| `skillId` | string | Id of the skill being used |
 | `p1` | Point | `p1` argument to `GetSkillEffect`; position of the pawn using the skill |
 | `p2` | Point | `p2` argument to `GetSkillEffect`; the targeted point on which to use the skill |
 
