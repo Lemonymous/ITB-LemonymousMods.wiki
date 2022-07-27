@@ -138,7 +138,7 @@ Dispatched when a unit is deployed.
 &nbsp;
 
 Handler function signature:
-- `void` &nbsp; `handler()`
+- `void` &nbsp; `handler(int pawnId)`
 
 Example:
 ```lua
@@ -158,7 +158,7 @@ Dispatched when a unit lands.
 &nbsp;
 
 Handler function signature:
-- `void` &nbsp; `handler()`
+- `void` &nbsp; `handler(int pawnId)`
 
 Example:
 ```lua
@@ -178,7 +178,7 @@ Dispatched when a unit begins landing.
 &nbsp;
 
 Handler function signature:
-- `void` &nbsp; `handler()`
+- `void` &nbsp; `handler(int pawnId)`
 
 Example:
 ```lua
@@ -200,7 +200,7 @@ _**NOTE**: Selected for deployment is different from a unit actually being selec
 &nbsp;
 
 Handler function signature:
-- `void` &nbsp; `handler()`
+- `void` &nbsp; `handler(int pawnId)`
 
 Example:
 ```lua
@@ -220,7 +220,7 @@ Dispatched when a unit is no longer deployed.
 &nbsp;
 
 Handler function signature:
-- `void` &nbsp; `handler()`
+- `void` &nbsp; `handler(int pawnId)`
 
 Example:
 ```lua
@@ -242,7 +242,7 @@ _**NOTE**: Selected for deployment is different from a unit actually being selec
 &nbsp;
 
 Handler function signature:
-- `void` &nbsp; `handler()`
+- `void` &nbsp; `handler(int pawnId)`
 
 Example:
 ```lua
