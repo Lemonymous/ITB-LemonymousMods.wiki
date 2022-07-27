@@ -205,7 +205,7 @@ Handler function signature:
 Example:
 ```lua
 local handler = function(pawnId)
-	LOGF("%s Selected", Board:GetPawn(pawnId_curr):GetType())
+	LOGF("%s Selected", Board:GetPawn(pawnId):GetType())
 end
 
 DetectDeployment.events.onPawnSelected:subscribe(handler)
