@@ -22,7 +22,6 @@
         * [[Inspect Memory]]
 * [[libraries]]
     * [LApi](https://github.com/Lemonymous/ITB-LApi/wiki) **DEPRECATED**
-    * [modApiExt](https://github.com/kartoFlane/ITB-ModUtils/wiki) by [kartoFlane](https://github.com/kartoFlane)
     * [[achievementExt]]
     * [[artilleryArc]]
     * [[astar]]
