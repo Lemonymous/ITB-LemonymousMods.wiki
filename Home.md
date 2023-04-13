@@ -30,7 +30,6 @@
     * [[difficultyEvents]]
     * [[effectBurst]]
     * [[effectPreview]]
-    * [[eventifyModApiExtHooks]]
     * [[globals]]
     * [[personalSavedata]]
     * [[squadEvents]]
