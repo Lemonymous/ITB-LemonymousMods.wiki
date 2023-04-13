@@ -21,7 +21,6 @@
     * tools
         * [[Inspect Memory]]
 * [[libraries]]
-    * [LApi](https://github.com/Lemonymous/ITB-LApi/wiki) **DEPRECATED**
     * [[achievementExt]]
     * [[artilleryArc]]
     * [[astar]]
