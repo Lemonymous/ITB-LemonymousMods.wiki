@@ -6,10 +6,10 @@
 	* [queuedSetSpeed](#queuedSetSpeed)
 	* [queuedResetSpeed](#queuedResetSpeed)
 	* [getDefaultSpeed](#getDefaultSpeed)
-	* [setHeight](#setHeight) **(DEPRECATED)**
-	* [resetHeight](#resetHeight) **(DEPRECATED)**
-	* [queuedSetHeight](#queuedSetHeight) **(DEPRECATED)**
-	* [queuedResetHeight](#queuedResetHeight) **(DEPRECATED)**
+	* [setHeight](#setHeight-DEPRECATED) **(DEPRECATED)**
+	* [resetHeight](#resetHeight-DEPRECATED) **(DEPRECATED)**
+	* [queuedSetHeight](#queuedSetHeight-DEPRECATED) **(DEPRECATED)**
+	* [queuedResetHeight](#queuedResetHeight-DEPRECATED) **(DEPRECATED)**
 	* [getDefaultHeight](#getDefaultHeight)
 	* [setGravity](#setGravity)
 	* [resetGravity](#resetGravity)
