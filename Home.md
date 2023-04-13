@@ -27,7 +27,6 @@
     * [[attackEvents]]
     * [[blockDeathByDeployment]]
     * [[detectDeployment]]
-    * [[difficultyEvents]]
     * [[effectBurst]]
     * [[effectPreview]]
     * [[globals]]
