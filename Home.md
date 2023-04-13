@@ -26,6 +26,7 @@
     * [[astar]]
     * [[attackEvents]]
     * [[blockDeathByDeployment]]
+    * [[customAnim]]
     * [[effectBurst]]
     * [[effectPreview]]
     * [[globals]]
