@@ -31,7 +31,6 @@
     * [[effectPreview]]
     * [[globals]]
     * [[personalSavedata]]
-    * [[squadEvents]]
     * [[switch]]
     * [[trait]]
     * [[tutorialTips]]
