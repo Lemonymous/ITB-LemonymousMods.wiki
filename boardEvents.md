@@ -21,10 +21,12 @@
 	* [onSmokeCreated](#onSmokeCreated)
 	* [onSmokeRemoved](#onSmokeRemoved)
 	* [onTerrainChanged](#onTerrainChanged)
+	* [onTileCracked](#onTileCracked)
 	* [onTileDamaged](#onTileDamaged)
 	* [onTileHealthChanged](#onTileHealthChanged)
 	* [onTileHighlighted](#onTileHighlighted)
 	* [onTileMaxHealthChanged](#onTileMaxHealthChanged)
+	* [onTileUncracked](#onTileUncracked)
 	* [onTileUnhighlighted](#onTileUnhighlighted)
 	* [onUniqueBuildingDestroyed](#onUniqueBuildingDestroyed)
 	* [onUniqueBuildingChanged](#onUniqueBuildingChanged)
@@ -321,6 +323,20 @@ BoardEvents.onTerrainChanged:subscribe(handler)
 
 &nbsp;
 
+## `onTileCracked`
+Dispatched when a crackable tile becomes cracked.
+
+Example:
+```lua
+local function handler(point)
+	LOG("Tile cracked on tile " .. point:GetString())
+end
+
+BoardEvents.onTileCracked:subscribe(handler)
+```
+
+&nbsp;
+
 ## `onTileDamaged`
 Dispatched when a tile is damaged.
 
@@ -373,9 +389,25 @@ local function handler(point, oldMaxHealth, newMaxHealth)
 end
 
 BoardEvents.onTileMaxHealthChanged:subscribe(handler)
- 
+```
 
-onTileUnhighlighted
+&nbsp;
+
+## `onTileUncracked`
+Dispatched when a crackable cracked tile is restored to its original state.
+
+Example:
+```lua
+local function handler(point)
+	LOG("Tile uncracked at position: " .. point:GetString())
+end
+
+BoardEvents.onTileUncracked:subscribe(handler)
+```
+
+&nbsp;
+
+## `onTileUnhighlighted`
 Dispatched when a tile is unhighlighted.
 
 Example:
